@@ -26,6 +26,7 @@ class ListCssResponses extends Component
 {
     use WithFileUploads;
     use WithPagination;
+    protected $paginationTheme = 'bootstrap';
     //Page
     public $paginate = 10;
     public $searchInput;

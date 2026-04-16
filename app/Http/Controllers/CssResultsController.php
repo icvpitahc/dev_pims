@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 
 class CssResultsController extends Controller
 {
@@ -384,5 +385,19 @@ class CssResultsController extends Controller
         ->get();
         
         return response()->json(['average'=>$result], 200);
+    }
+
+    public function getAvailableYears()
+    {
+        $years = Cache::remember('css_available_years', 1440, function () {
+            return DB::table('v_css_responses_detailed')
+                ->selectRaw('YEAR(date_transacted) as year')
+                ->whereNotNull('date_transacted')
+                ->distinct()
+                ->orderBy('year', 'desc')
+                ->pluck('year');
+        });
+
+        return response()->json(['years' => $years], 200);
     }
 }

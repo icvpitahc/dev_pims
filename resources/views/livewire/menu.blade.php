@@ -1,6 +1,6 @@
 @if( request()->is('pages/css/*') )
 <li class="nav-item">
-    <a href="{{ route('css-results', ['param' => 2024]) }}" class="nav-link {{ request()->is('pages/css/results/*') ? 'active' : '' }}">
+    <a href="{{ route('css-results', ['param' => $latestCssYear]) }}" class="nav-link {{ request()->is('pages/css/results/*') ? 'active' : '' }}">
         <i class="nav-icon fas fa-chart-bar"></i>
         <p>CSM Results</p>
     </a>
@@ -13,7 +13,7 @@
 </li>
 <li class="nav-header">Account Settings</li>
 <li class="nav-item">
-	<a href="#" class="nav-link">
+	<a href="{{ route('user-profile', ['user' => Auth::user()->id]) }}" class="nav-link {{ request()->is('pages/user/profile/*') && request()->route('user') && request()->route('user')->id == Auth::user()->id ? 'active' : '' }}">
   		<i class="nav-icon fas fa-user"></i>
   		<p>User Profile</p>
 	</a>
@@ -42,7 +42,7 @@
 </li>
 <li class="nav-header">Account Settings</li>
 <li class="nav-item">
-	<a href="#" class="nav-link">
+	<a href="{{ route('user-profile', ['user' => Auth::user()->id]) }}" class="nav-link {{ request()->is('pages/user/profile/*') && request()->route('user') && request()->route('user')->id == Auth::user()->id ? 'active' : '' }}">
   		<i class="nav-icon fas fa-user"></i>
   		<p>User Profile</p>
 	</a>
@@ -71,7 +71,7 @@
 </li>
 <li class="nav-header">Account Settings</li>
 <li class="nav-item">
-	<a href="#" class="nav-link">
+	<a href="{{ route('user-profile', ['user' => Auth::user()->id]) }}" class="nav-link {{ request()->is('pages/user/profile/*') && request()->route('user') && request()->route('user')->id == Auth::user()->id ? 'active' : '' }}">
   		<i class="nav-icon fas fa-user"></i>
   		<p>User Profile</p>
 	</a>
@@ -100,7 +100,7 @@
 </li>
 <li class="nav-header">Account Settings</li>
 <li class="nav-item">
-	<a href="#" class="nav-link">
+	<a href="{{ route('user-profile', ['user' => Auth::user()->id]) }}" class="nav-link {{ request()->is('pages/user/profile/*') && request()->route('user') && request()->route('user')->id == Auth::user()->id ? 'active' : '' }}">
   		<i class="nav-icon fas fa-user"></i>
   		<p>User Profile</p>
 	</a>
@@ -133,10 +133,16 @@
 		<p>Calendar of Activities</p>
 	</a>
 </li>
+<li class="nav-item">
+	<a href="{{ route('qr-code-generator') }}" class="nav-link {{ request()->is('pages/qr-code-generator') ? 'active' : '' }}">
+		<i class="nav-icon fas fa-qrcode"></i>
+		<p>QR Code Generator</p>
+	</a>
+</li>
 @if( Auth::user()->userlevel_id == 1 )
 <li class="nav-header">Admin Menu</li>
 	<li class="nav-item">
-		<a href="{{ route('list-users') }}" class="nav-link {{ request()->is('pages/admin/list-users') ? 'active' : '' }}">
+		<a href="{{ route('list-users') }}" class="nav-link {{ request()->is('pages/admin/list-users') || (request()->is('pages/user/profile/*') && request()->route('user') && request()->route('user')->id != Auth::user()->id) ? 'active' : '' }}">
 			<i class="nav-icon fas fa-users"></i>
 			<p>Users</p>
 		</a>
@@ -153,10 +159,16 @@
 			<p>Settings</p>
 		</a>
 	</li>
+	<li class="nav-item">
+		<a href="{{ route('list-document-tracking-roles') }}" class="nav-link {{ request()->is('pages/admin/document-tracking-roles') ? 'active' : '' }}">
+			<i class="fas fa-user-tag nav-icon"></i>
+			<p>Document Tracking Roles</p>
+		</a>
+	</li>
 @endif
 <li class="nav-header">Account Settings</li>
 <li class="nav-item">
-	<a href="#" class="nav-link">
+	<a href="{{ route('user-profile', ['user' => Auth::user()->id]) }}" class="nav-link {{ request()->is('pages/user/profile/*') && request()->route('user') && request()->route('user')->id == Auth::user()->id ? 'active' : '' }}">
   		<i class="nav-icon fas fa-user"></i>
   		<p>User Profile</p>
 	</a>

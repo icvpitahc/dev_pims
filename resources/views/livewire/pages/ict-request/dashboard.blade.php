@@ -169,7 +169,7 @@
 </div>
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ asset('js/chart.js') }}"></script>
 <script>
     document.addEventListener('livewire:load', function () {
         var requestsByTypeCtx = document.getElementById('requestsByTypeChart').getContext('2d');

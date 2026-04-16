@@ -17,6 +17,9 @@ The primary focus is now on refactoring the application's Livewire components to
 *   **Modernized Forgot Password Page:** Successfully redesigned the forgot password page with a modern, card-based layout, consistent with the login and registration pages.
 *   **Modernized Reset Password Page:** Successfully redesigned the reset password page with a modern, card-based layout, consistent with the login and registration pages.
 *   **Modernized Newsfeed Page:** Successfully redesigned the newsfeed page (`home.blade.php`) with a modern, card-based layout. The update includes an improved user experience for creating posts via a modal, and the ability to like and comment on posts. The design was further enhanced by replacing profile pictures with dynamically generated user initials for a cleaner, more consistent look.
+    *   **Fixed Emoji Picker:** Resolved z-index and persistence issues with the emoji picker in the create post modal.
+    *   **Added Image Gallery:** Implemented a full-screen lightbox preview for post images with navigation controls.
+    *   **UI Polish:** Modernized the "Create Announcement" modal with borderless inputs and a cleaner header/footer.
 *   **Implemented Infinite Scroll:** Replaced the traditional pagination on the newsfeed with an infinite scroll feature, allowing users to seamlessly load more posts as they scroll down the page.
 *   **Designed Document Tracking Page:** Created a modern, static design for the document tracking page based on the office's monitoring slip, including summary cards, advanced filters, and a detailed document view.
 *   **Updated Document Migration:** Modified the `create_documents_table` migration to align with the new design by adding `note` and `document_sub_type_id` fields, and removing the `status_type_id` field.
@@ -24,7 +27,7 @@ The primary focus is now on refactoring the application's Livewire components to
 *   **Created Actions Table:** Created and migrated a new `actions` table to store the different types of actions that can be logged against a document.
 *   **Enhanced Document Tracking Module:**
     *   **Creation Modal:** The document creation modal now includes "Forward To" and "Remarks" fields, automatically creating the first routing log upon submission. A Toastr notification now confirms successful creation.
-    *   **Dynamic Table:** The main table is now fully dynamic, displaying a paginated list of documents with color-coded rows based on their status (Pending, Ongoing, Completed, Discarded).
+    *   **Dynamic Table:** The main table is now fully dynamic, displaying a paginated list of documents with color-coded rows based on their status (Pending, Ongoing, Completed, Cancelled).
     *   **New Columns & Actions:** Added "Location" and "Status" columns with custom logic. The "Actions" column now includes view, edit, and delete icon buttons.
     *   **View Modal:** The detailed "Document Monitoring Slip" has been moved into a modal, which is triggered by the view button and displays a QR code for the tracking number.
     *   **Reference Code:** The logic for the `document_reference_code` has been updated to be sequential per year and division.
@@ -34,13 +37,13 @@ The primary focus is now on refactoring the application's Livewire components to
     *   **Functional Search:** Implemented a search feature on the document tracking page that allows users to filter documents by their tracking number or title in real-time.
     *   **Corrected Advanced Filtering:** Aligned the "Ongoing" status filter with the summary card logic to ensure consistency. Also corrected the "Office of Origin" filter to include all divisions.
     *   **Accurate Summary Cards:** Refactored the summary card queries to be based on all documents involving the user's division (created, sent, or received), not just those they created. Added a new "Total Documents Involved" card to reflect this complete count.
-    *   **Improved Location Logic:** The "Current Location" for completed or discarded documents now correctly shows the last division that handled it, instead of "N/A".
+    *   **Improved Location Logic:** The "Current Location" for completed or cancelled documents now correctly shows the last division that handled it, instead of "N/A".
     *   **Printable View:** Implemented a printable version of the Document Monitoring Slip, complete with a print button and A4-optimized styling.
     *   **Enhanced Public Document View:**
         *   Implemented a mobile-friendly, public-facing page for viewing a document's history, accessible via a QR code.
         *   Added a feature for public users to receive documents.
         *   Added a visual "Extremely Urgent" stamp to clearly mark urgent documents.
-        *   Implemented a dynamic header that changes color based on the document's status (Pending, Ongoing, Completed, Discarded).
+        *   Implemented a dynamic header that changes color based on the document's status (Pending, Ongoing, Completed, Cancelled).
         *   Added a "Pending" status to the public view to indicate when a document has been forwarded but not yet received.
         *   Implemented an automatic page refresh after an action is taken to ensure the view is always up-to-date.
 *   **Enhanced Document Creation:**
@@ -53,7 +56,7 @@ The primary focus is now on refactoring the application's Livewire components to
     *   Renamed the "Document Date" column to "Created" for clarity.
 *   **Document Tracking Dashboard:**
     *   Created a new dashboard page for document tracking.
-    *   Implemented summary cards for key metrics, including total documents, documents in circulation, completed documents, overdue documents, pending documents, and discarded documents.
+    *   Implemented summary cards for key metrics, including total documents, documents in circulation, completed documents, overdue documents, pending documents, and cancelled documents.
     *   Added charts to visualize documents by type, document volume by day (for the last 30 days), documents by division, and overdue documents by division.
     *   Modernized the "Recent Activity" table with a condensed layout, a link to view document details, and a human-readable "Last Updated" timestamp.
 *   **Data Integrity and Auditing:**

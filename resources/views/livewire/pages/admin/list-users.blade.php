@@ -125,14 +125,8 @@
                                                 <td style="vertical-align: middle; text-align: center"><input type="checkbox" value="{{ $user->id }}" wire:model="checked"></td>
                                                 <td style="vertical-align: middle; text-align: center">
                                                     <div style="white-space: nowrap">
-                                                        <button class="btn btn-primary btn-sm" data-toggle="tooltip" data-placement="top" title="View" onclick="location.href='{{ route('view-css-response', [$user->id]) }}'">
+                                                        <button class="btn btn-primary btn-sm" data-toggle="tooltip" data-placement="top" title="View" onclick="location.href='{{ route('user-profile', [$user->id]) }}'">
                                                             <i class="fas fa-search"></i>
-                                                        </button>
-                                                        <button class="btn btn-primary btn-sm" data-toggle="tooltip" data-placement="top" title="Edit" wire:click.prevent="editUser( {{ $user->id }} )">
-                                                            <i class="fa fa-edit"></i>
-                                                        </button>
-                                                        <button class="btn btn-danger btn-sm" data-toggle="tooltip" data-placement="top" title="Delete" wire:click.prevent="DeleteForm( {{ $user->id }} )">
-                                                            <i class="fas fa-trash"></i>
                                                         </button>
                                                     </div>  
                                                 </td>

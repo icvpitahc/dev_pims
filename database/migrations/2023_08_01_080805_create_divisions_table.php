@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('divisions', function (Blueprint $table) {
             $table->id();
+            $table->integer('office_id')->nullable();
             $table->string('division_name')->nullable();
             $table->timestamps();
         });

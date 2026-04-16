@@ -78,7 +78,7 @@
                     <div class="small-box bg-secondary">
                         <div class="inner">
                             <h3>{{ $discardedDocuments }}<sup style="font-size: 20px">{{ $discardedDocumentsPercentage }}%</sup></h3>
-                            <p>Discarded Documents</p>
+                            <p>Cancelled Documents</p>
                         </div>
                         <div class="icon">
                             <i class="fas fa-trash-alt"></i>
@@ -114,20 +114,20 @@
                 <div class="col-md-6">
                     <div class="card">
                         <div class="card-header">
-                            <h3 class="card-title">Documents by Division</h3>
+                            <h3 class="card-title">Documents by Document Route</h3>
                         </div>
                         <div class="card-body">
-                            <canvas id="documentsByDivisionChart"></canvas>
+                            <canvas id="documentsByDocumentRouteChart"></canvas>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-6">
                     <div class="card">
                         <div class="card-header">
-                            <h3 class="card-title">Overdue Documents by Division</h3>
+                            <h3 class="card-title">Overdue Documents by Document Route</h3>
                         </div>
                         <div class="card-body">
-                            <canvas id="overdueDocumentsByDivisionChart"></canvas>
+                            <canvas id="overdueDocumentsByDocumentRouteChart"></canvas>
                         </div>
                     </div>
                 </div>
@@ -155,7 +155,7 @@
                                         <tr>
                                             <td>{{ $document->document_reference_code }}</td>
                                             <td><a href="#" wire:click.prevent="viewDocument({{ $document->id }})">{{ $document->document_title }}</a></td>
-                                            <td>{{ $this->getDivisionInitials($document->division->division_name) }}</td>
+                                            <td>{{ $this->getDocumentRouteInitials($document->documentRoute->document_route_name) }}</td>
                                             <td>{{ $document->status }}</td>
                                             <td>{{ $document->latestLog->created_at->diffForHumans() }}</td>
                                         </tr>
@@ -185,8 +185,8 @@
                             <div class="col-8">
                                 <div class="row invoice-info">
                                     <div class="col-sm-6 invoice-col">
-                                        <strong>Office of Origin:</strong><br>
-                                        {{ $selectedDocument->division->division_name }}
+                                        <strong>Document Route:</strong><br>
+                                        {{ $selectedDocument->documentRoute->document_route_name }}
                                     </div>
                                     <div class="col-sm-6 invoice-col">
                                         <strong>Document Date:</strong><br>
@@ -267,8 +267,8 @@
                                                         Forwarded at {{ $log->forwarded_date->format('M d, Y h:i A') }} by {{ $log->userForwarded->signature_name ?? '' }}
                                                     @endif
                                                 </td>
-                                                <td>{{ $log->fromDivision->division_name }}</td>
-                                                <td>{{ $log->toDivision->division_name ?? '' }}</td>
+                                                <td>{{ $log->fromDocumentRoute->document_route_name }}</td>
+                                                <td>{{ $log->toDocumentRoute->document_route_name ?? '' }}</td>
                                                 <td>{{ $log->remarks }}</td>
                                                 <td>{{ $log->userForwarded->signature_name ?? '' }}</td>
                                             </tr>
@@ -288,7 +288,7 @@
 </div>
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ asset('js/chart.js') }}"></script>
 <script>
     document.addEventListener('livewire:load', function () {
         var documentsByTypeCtx = document.getElementById('documentsByTypeChart').getContext('2d');
@@ -361,22 +361,16 @@
             }
         });
 
-        var documentsByDivisionCtx = document.getElementById('documentsByDivisionChart').getContext('2d');
-        var documentsByDivisionChart = new Chart(documentsByDivisionCtx, {
+        var documentsByDocumentRouteCtx = document.getElementById('documentsByDocumentRouteChart').getContext('2d');
+        var documentsByDocumentRouteChart = new Chart(documentsByDocumentRouteCtx, {
             type: 'doughnut',
             data: {
-                labels: @json($documentsByDivision->keys()),
+                labels: @json($documentsByDocumentRoute->keys()),
                 datasets: [{
                     label: '# of Documents',
-                    data: @json($documentsByDivision->values()),
-                    backgroundColor: [
-                        'rgba(255, 99, 132, 0.5)',
-                        'rgba(54, 162, 235, 0.5)',
-                    ],
-                    borderColor: [
-                        'rgba(255, 99, 132, 1)',
-                        'rgba(54, 162, 235, 1)',
-                    ],
+                    data: @json($documentsByDocumentRoute->values()),
+                    backgroundColor: @json($colors),
+                    borderColor: @json($colors),
                     borderWidth: 1
                 }]
             },
@@ -389,22 +383,16 @@
             }
         });
 
-        var overdueDocumentsByDivisionCtx = document.getElementById('overdueDocumentsByDivisionChart').getContext('2d');
-        var overdueDocumentsByDivisionChart = new Chart(overdueDocumentsByDivisionCtx, {
+        var overdueDocumentsByDocumentRouteCtx = document.getElementById('overdueDocumentsByDocumentRouteChart').getContext('2d');
+        var overdueDocumentsByDocumentRouteChart = new Chart(overdueDocumentsByDocumentRouteCtx, {
             type: 'doughnut',
             data: {
-                labels: @json($overdueDocumentsByDivision->keys()),
+                labels: @json($overdueDocumentsByDocumentRoute->keys()),
                 datasets: [{
                     label: '# of Overdue Documents',
-                    data: @json($overdueDocumentsByDivision->values()),
-                    backgroundColor: [
-                        'rgba(255, 99, 132, 0.5)',
-                        'rgba(54, 162, 235, 0.5)',
-                    ],
-                    borderColor: [
-                        'rgba(255, 99, 132, 1)',
-                        'rgba(54, 162, 235, 1)',
-                    ],
+                    data: @json($overdueDocumentsByDocumentRoute->values()),
+                    backgroundColor: @json($colors),
+                    borderColor: @json($colors),
                     borderWidth: 1
                 }]
             },
@@ -428,13 +416,13 @@
             documentVolumeByDayChart.data.datasets[1].data = data[0].documentVolumeByDay.map(item => item.urgent);
             documentVolumeByDayChart.update();
 
-            documentsByDivisionChart.data.labels = Object.keys(data[0].documentsByDivision);
-            documentsByDivisionChart.data.datasets[0].data = Object.values(data[0].documentsByDivision);
-            documentsByDivisionChart.update();
+            documentsByDocumentRouteChart.data.labels = Object.keys(data[0].documentsByDocumentRoute);
+            documentsByDocumentRouteChart.data.datasets[0].data = Object.values(data[0].documentsByDocumentRoute);
+            documentsByDocumentRouteChart.update();
 
-            overdueDocumentsByDivisionChart.data.labels = Object.keys(data[0].overdueDocumentsByDivision);
-            overdueDocumentsByDivisionChart.data.datasets[0].data = Object.values(data[0].overdueDocumentsByDivision);
-            overdueDocumentsByDivisionChart.update();
+            overdueDocumentsByDocumentRouteChart.data.labels = Object.keys(data[0].overdueDocumentsByDocumentRoute);
+            overdueDocumentsByDocumentRouteChart.data.datasets[0].data = Object.values(data[0].overdueDocumentsByDocumentRoute);
+            overdueDocumentsByDocumentRouteChart.update();
         });
 
         window.addEventListener('show-view-document-modal', event => {

@@ -10,6 +10,7 @@ use App\Http\Livewire\Pages\NoAccess;
 use App\Http\Livewire\Pages\NoAdminAccess;
 use App\Http\Livewire\Pages\ModuleSelector;
 use App\Http\Livewire\Pages\Calendar;
+use App\Http\Livewire\Pages\QrCodeGenerator;
 use App\Http\Livewire\Pages\Css\Results\CssResults;
 use App\Http\Livewire\Pages\Css\Results\CssResultsTransactingOffice;
 use App\Http\Livewire\Pages\Css\Responses\ListCssResponses;
@@ -19,10 +20,12 @@ use App\Http\Livewire\Pages\Admin\ListUsers;
 use App\Http\Livewire\Pages\Admin\Settings;
 use App\Http\Livewire\Pages\Admin\References;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\QrCodeController;
 use App\Http\Controllers\CssResultsController;
 use App\Http\Livewire\Pages\DocumentTracking\Listdocuments;
 use App\Http\Livewire\Pages\IctRequest\ListIctRequests;
 use App\Http\Livewire\Pages\Issuance\ListIssuances;
+use App\Http\Livewire\Pages\Laboratory\Dashboard as LaboratoryDashboard;
 use Illuminate\Http\Request;
 /*
 |--------------------------------------------------------------------------
@@ -39,9 +42,10 @@ Route::get('/', function () {
     return redirect()->route('login');
 });
 
-Route::get('/pages/document-tracking/dashboard', \App\Http\Livewire\Pages\DocumentTracking\Dashboard::class)->name('document-tracking-dashboard');
+
 
 Route::get('/documents/track/{tracking_number}', [DocumentController::class, 'publicShow'])->name('documents.public.show');
+Route::get('/qr-code/{data}', [QrCodeController::class, 'generate'])->name('qr.code.generate');
 
 Route::get('/pages/css/css-form', CssForm::class)->name('css-form');
 Auth::routes(['verify' => true]);
@@ -50,6 +54,8 @@ Route::group(['middleware' => ['auth', 'verified', 'activated.account']], functi
     Route::get('/pages/css/responses/view-css-response/{param}', ViewCssResponse::class)->name('view-css-response');
     Route::get('/pages/module-selector', ModuleSelector::class)->name('module-selector');
     Route::get('/pages/calendar', Calendar::class)->name('calendar');
+    Route::get('/pages/qr-code-generator', QrCodeGenerator::class)->name('qr-code-generator');
+    Route::get('/pages/css/results/available-years', [CssResultsController::class, 'getAvailableYears'])->name('css-results.years');
     Route::get('/pages/css/results/respondents_sex/{year}', [CssResultsController::class, 'respondents_sex']);
     Route::get('/pages/css/results/respondents_sex_filter/{year}/{report_type_id}', [CssResultsController::class, 'respondents_sex_filter']);
     Route::get('/pages/css/results/respondents_client_group/{year}', [CssResultsController::class, 'respondents_client_group']);
@@ -73,19 +79,25 @@ Route::group(['middleware' => ['auth', 'verified', 'activated.account']], functi
     Route::get('/pages/css/results/css-results/{param}', CssResults::class)->name('css-results');
     Route::get('/pages/css/results/css-results-transacting-office/{param1}/{param2}', CssResultsTransactingOffice::class)->name('css-results-transacting-office');
     Route::get('/pages/css/responses/list-css-responses', ListCssResponses::class)->name('list-css-responses');
-    
+    Route::get('/pages/user/profile/{user}', \App\Http\Livewire\Pages\User\Profile::class)->name('user-profile');
+
     // Admin Routes with admin.access middleware
     Route::group(['middleware' => ['admin.access']], function () {
         Route::get('/pages/admin/list-users', ListUsers::class)->name('list-users');
         Route::get('/pages/admin/settings', Settings::class)->name('settings');
         Route::get('/pages/admin/references', References::class)->name('references');
+        Route::get('/pages/admin/document-tracking-roles', \App\Http\Livewire\Pages\Admin\ListDocumentTrackingRoles::class)->name('list-document-tracking-roles');
     });
 
+
+    Route::get('/pages/document-tracking/dashboard', \App\Http\Livewire\Pages\DocumentTracking\Dashboard::class)->name('document-tracking-dashboard');
     Route::get('/pages/document-tracking/list-documents', ListDocuments::class)->name('list-documents');
     Route::get('/documents/{document}/print', [DocumentController::class, 'print'])->name('documents.print');
+    Route::get('/documents/{document}/print-blank', [DocumentController::class, 'printBlankHistory'])->name('documents.print.blank');
     Route::get('/pages/ict-request/dashboard', \App\Http\Livewire\Pages\IctRequest\Dashboard::class)->name('ict-request-dashboard');
     Route::get('/pages/ict-request/list-ict-requests', ListIctRequests::class)->name('list-ict-requests');
     Route::get('/pages/issuance/list-issuances/', ListIssuances::class)->name('list-issuances');
+    Route::get('/pages/laboratory', LaboratoryDashboard::class)->name('laboratory');
 });
 
 Route::get('/email/verify', Verify::class)->middleware('auth')->name('verification.notice');

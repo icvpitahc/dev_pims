@@ -194,5 +194,10 @@
         "id": 39,
         "salary_grade_id": 19,
         "position_name": "Senior Science Research Specialist"
+    },
+    {
+        "id": 40,
+        "salary_grade_id": 18,
+        "position_name": "Chemist III"
     }
 ]

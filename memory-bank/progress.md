@@ -17,6 +17,9 @@ The project has successfully completed the dependency upgrade phase. The current
 *   **Modernized Forgot Password Page:** The forgot password page has been updated with a modern, card-based design, consistent with the login and registration pages.
 *   **Modernized Reset Password Page:** The reset password page has been updated with a modern, card-based design, consistent with the login and registration pages.
 *   **Modernized Newsfeed Page:** The newsfeed page (`home.blade.php`) has been updated with a modern, card-based design. This includes a modal for creating posts, like and comment functionality, and the use of user initials as profile picture placeholders for a cleaner interface.
+    *   **Fixed Emoji Picker Conflict:** Resolved a conflict between the emoji picker and Livewire updates in the "Create Announcement" modal by correctly scoping `wire:ignore` and attaching the picker to a protected wrapper.
+    *   **Implemented Image Gallery:** Added a lightbox-style image preview modal for newsfeed posts with "Next" and "Previous" navigation controls.
+    *   **Modernized Create Modal:** Redesigned the "Create Announcement" modal with a cleaner, app-like UI (borderless inputs, centered header, custom close button, and styled attachment actions).
 *   **Implemented Infinite Scroll:** The traditional pagination on the newsfeed has been replaced with an infinite scroll feature, allowing for a more seamless user experience.
 *   **Designed Document Tracking Page:** Created a modern, static design for the document tracking page based on the office's monitoring slip.
 *   **Updated Document Migration:** Aligned the `create_documents_table` migration with the new design by adding `note` and `document_sub_type_id` fields, and removing the `status_type_id` field.
@@ -42,7 +45,7 @@ The project has successfully completed the dependency upgrade phase. The current
         *   Implemented a mobile-friendly, public-facing page for viewing a document's history, accessible via a QR code.
         *   Added a feature for public users to receive documents.
         *   Added a visual "Extremely Urgent" stamp to clearly mark urgent documents.
-        *   Implemented a dynamic header that changes color based on the document's status (Pending, Ongoing, Completed, Discarded).
+        *   Implemented a dynamic header that changes color based on the document's status (Pending, Ongoing, Completed, Cancelled).
         *   Added a "Pending" status to the public view to indicate when a document has been forwarded but not yet received.
         *   Implemented an automatic page refresh after an action is taken to ensure the view is always up-to-date.
 *   **Enhanced Document Creation:**
@@ -63,7 +66,7 @@ The project has successfully completed the dependency upgrade phase. The current
 *   The application's dependencies are now compatible with Laravel 9.
 *   The application is fully functional on Laravel 8 (pre-upgrade).
 *   The registration, login, forgot password, reset password, module-selector, CSS form, and newsfeed pages have been modernized or enhanced.
-*   The newsfeed now supports infinite scrolling.
+*   The newsfeed now supports infinite scrolling and full image gallery previews.
 *   The document tracking module is now fully functional with a dynamic table, creation and view modals, complex status/location logic, timestamped document dates, a functional search bar, and advanced filtering.
 *   The summary cards on the document tracking page are now dynamic and filtered.
 *   The printable view for the Document Monitoring Slip is fully functional.

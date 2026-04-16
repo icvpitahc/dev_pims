@@ -87,29 +87,6 @@ class ListUsers extends Component
         return Excel::download(new ExportUsers($this->checked), 'users.xls');
     }
 
-    public function DeleteForm($user_id)
-    {
-        $this->user_id = $user_id;
-        $this->password = '';
-        $this->dispatchBrowserEvent('show-delete-form');
-    }
-
-    public function Delete()
-    {
-        $this->validate([
-            'password' => 'required',
-        ]);
-        if (Hash::check($this->password, Auth::user()->password)) {
-            $user = User::findOrFail($this->user_id);
-            $user->delete();
-            $this->checked = array_diff($this->checked, [$this->user_id]);
-            $this->dispatchBrowserEvent('success-message', ['message' => 'Record Deleted successfully!']);
-            return redirect()->back();
-        } else {
-            $this->dispatchBrowserEvent('error-message', ['message' => 'Incorrect Password']);
-        }
-    } 
-
     public function isChecked($user_id)
     {
         return in_array($user_id, $this->checked);

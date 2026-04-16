@@ -924,5 +924,20 @@
         "id": 185,
         "document_type_id": 13,
         "document_sub_type_name": "Dormitory Registration Form"
+    },
+    {
+        "id": 186,
+        "document_type_id": 5,
+        "document_sub_type_name": "Terms and Conditions"
+    },
+    {
+        "id": 187,
+        "document_type_id": 3,
+        "document_sub_type_name": "Payments (Services/Utilities/Telecommunication)"
+    },
+    {
+        "id": 188,
+        "document_type_id": 9,
+        "document_sub_type_name": "Program of Activity"
     }
 ]

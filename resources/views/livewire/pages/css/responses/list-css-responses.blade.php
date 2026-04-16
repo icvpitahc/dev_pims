@@ -11,7 +11,7 @@
                         <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
                         <li class="breadcrumb-item"><a href="{{ route('module-selector') }}">Module</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('css-results', ['param' => 2024]) }}">Client Satisfaction Measurement</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('css-results', ['param' => $latestCssYear]) }}">Client Satisfaction Measurement</a></li>
                         <li class="breadcrumb-item active">List of CSM Responses</li>
                         </ol>
                     </div>

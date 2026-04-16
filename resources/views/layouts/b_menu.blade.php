@@ -1,6 +1,6 @@
 @if( request()->is('pages/css/*') )
 <li class="nav-item">
-    <a href="{{ route('css-results', ['param' => 2024]) }}" class="nav-link {{ request()->is('pages/css/results/*') ? 'active' : '' }}">
+    <a href="{{ route('css-results', ['param' => $latestCssYear]) }}" class="nav-link {{ request()->is('pages/css/results/*') ? 'active' : '' }}">
         <i class="nav-icon fas fa-chart-bar"></i>
         <p>CSM Results</p>
     </a>

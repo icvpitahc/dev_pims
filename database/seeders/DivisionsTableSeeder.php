@@ -21,6 +21,7 @@ class DivisionsTableSeeder extends Seeder
             {
                 Division::create(array(
                     'id' => $obj->id,
+                    'office_id' => $obj->office_id,
                     'division_name' => $obj->division_name
                 ));
             }

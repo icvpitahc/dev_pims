@@ -9534,7 +9534,7 @@ helpers$1.extend(Chart.prototype, /** @lends Chart */ {
 				me.scale = scale;
 			}
 		});
-		// clear up discarded scales
+		// clear up cancelled scales
 		helpers$1.each(updated, function(hasUpdated, id) {
 			if (!hasUpdated) {
 				delete scales[id];

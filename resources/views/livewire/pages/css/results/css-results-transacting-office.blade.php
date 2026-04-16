@@ -1,6 +1,6 @@
 <div>  
-<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
-<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<script type="text/javascript" src="{{ asset('js/chart.js') }}"></script> 
+<script src="{{ asset('js/chartjs-plugin-datalabels.min.js') }}"></script>
 
 <div>    
     <div>
@@ -95,14 +95,12 @@
                                 <button class="btn btn-success float-right mr-2"><i class="fas fa-sync-alt mr-2"></i>Reset</button>
                             </div>
                             <div class="card-body">
-                              <label class="my-1 mr-2">Year</label>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => $office]) }}" class="btn {{ $param1==2025 ? 'btn-success' : 'btn-secondary' }} btn-lg btn-block">2025</a>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2024, 'param2' => $office]) }}" class="btn {{ $param1==2024 ? 'btn-success' : 'btn-secondary' }} btn-lg btn-block">2024</a>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2023, 'param2' => $office]) }}" class="btn {{ $param1==2023 ? 'btn-success' : 'btn-secondary' }} btn-lg btn-block">2023</a>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2022, 'param2' => $office]) }}" class="btn {{ $param1==2022 ? 'btn-success' : 'btn-secondary' }} btn-lg btn-block">2022</a>
+                              <div id="year-filter-container">
+                                  <div class="text-center p-3"><i class="fas fa-spinner fa-spin"></i> Loading years...</div>
+                              </div>
                               <hr>
                               <label class="my-1 mr-2">Central Office</label>
-                              <a href="{{ route('css-results', ['param' => 2025]) }}" class="btn btn-secondary btn-lg btn-block">PITAHC Overall</a>                  
+                              <a href="{{ route('css-results', ['param' => $latestCssYear]) }}" class="btn btn-secondary btn-lg btn-block">PITAHC Overall</a>
                               <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 0]) }}" class="btn {{ $office==0 ? 'btn-success' : 'btn-secondary' }} btn-lg btn-block">PITAHC Central Office Only</a>
                               <hr>
                               <label class="my-1 mr-2">Divisions and Department</label>
@@ -503,6 +501,7 @@ window.onload = function() {
     updateChartK();
   };
 
+    renderYearFilter();
 // function generateChart() {
 //   generateChartA();
 //   generateChartB();
@@ -515,6 +514,38 @@ window.onload = function() {
 //   generateChartJ();
 //   generateChartK();
 // }
+
+async function renderYearFilter() {
+    const container = document.getElementById('year-filter-container');
+    if (!container) return;
+
+    try {
+        const app_url = '{{ env('APP_URL') }}';
+        const response = await fetch(`${app_url}/pages/css/results/available-years`);
+        const data = await response.json();
+        const years = data.years;
+        const activeYear = "{{ $param1 }}";
+        const office = "{{ $office }}";
+
+        let html = '<label class="my-1 mr-2">Year</label>';
+        
+        if (years.length === 0) {
+            html += '<p class="text-muted">No data available</p>';
+        } else {
+            years.forEach(year => {
+                const btnClass = (year == activeYear) ? 'btn-success' : 'btn-secondary';
+                const url = `${app_url}/pages/css/results/css-results-transacting-office/${year}/${office}`;
+                html += `<a href="${url}" class="btn ${btnClass} btn-lg btn-block mb-2">${year}</a>`;
+            });
+        }
+
+        container.innerHTML = html;
+
+    } catch (error) {
+        console.error('Failed to load years:', error);
+        container.innerHTML = '<p class="text-danger">Error loading years.</p>';
+    }
+}
 
     // Start Chart A
   function updateChartA() {

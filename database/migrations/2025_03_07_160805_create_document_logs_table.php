@@ -18,9 +18,9 @@ class CreateDocumentLogsTable extends Migration
             $table->integer('document_id')->nullable();
             $table->integer('status_type_id')->nullable(); // Active / Inactive
             $table->integer('action_id')->nullable(); // Forward / Discard / Complete
-            $table->integer('from_division_id')->nullable();
-            $table->integer('to_division_id')->nullable();
-            $table->string('remarks')->nullable();
+            $table->integer('from_id')->nullable();
+            $table->integer('to_id')->nullable();
+            $table->text('remarks')->nullable();
             $table->datetime('received_date')->nullable();
             $table->integer('received_by')->nullable();
             $table->datetime('forwarded_date')->nullable();

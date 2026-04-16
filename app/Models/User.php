@@ -6,12 +6,13 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use OwenIt\Auditing\Contracts\Auditable;
 
 class User extends Authenticatable implements Auditable, MustVerifyEmail
 {
     use \OwenIt\Auditing\Auditable;
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, SoftDeletes;
 
     /**
      * The attributes that are mass assignable.
@@ -31,6 +32,7 @@ class User extends Authenticatable implements Auditable, MustVerifyEmail
         'userlevel_id',
         'status_type_id',
         'updated_by',
+        'deleted_by', // Added for soft deletes
     ];
 
     protected $auditInclude = [
@@ -138,5 +140,22 @@ class User extends Authenticatable implements Auditable, MustVerifyEmail
         }
 
         return $firstNameInitials . $middleNameInitial . ucfirst(strtolower($this->last_name));
+    }
+
+    public function getProfileInitialsAttribute()
+    {
+        $initials = '';
+        if ($this->first_name) {
+            $initials .= strtoupper(substr($this->first_name, 0, 1));
+        }
+        if ($this->last_name) {
+            $initials .= strtoupper(substr($this->last_name, 0, 1));
+        }
+        return $initials;
+    }
+
+    public function documentRoutes()
+    {
+        return $this->belongsToMany(DocumentRoute::class, 'document_tracking_roles', 'user_id', 'document_route_id');
     }
 }

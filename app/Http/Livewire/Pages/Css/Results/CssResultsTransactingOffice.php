@@ -317,7 +317,7 @@ class CssResultsTransactingOffice extends Component
 
     public function ratings_transacting_office($year, $office)
     {
-        if( $office )
+        if( $office > 0 )
         {
             $result = DB::table('v_ratings')
             ->select(

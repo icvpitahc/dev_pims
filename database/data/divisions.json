@@ -2,38 +2,42 @@
 [
     {
         "id": 1,
+        "office_id": 1,
         "division_name": "Office of the Director General"
     },
     {
         "id": 2,
+        "office_id": 1,
         "division_name": "Administrative Division"
     },
     {
         "id": 3,
+        "office_id": 1,
         "division_name": "Management Services Division"
     },
     {
         "id": 4,
+        "office_id": 1,
         "division_name": "Finance Division"
     },
     {
         "id": 5,
+        "office_id": 1,
         "division_name": "Research and Development Division"
     },
     {
         "id": 6,
+        "office_id": 1,
         "division_name": "Standards and Accreditation Division"
     },
     {
         "id": 7,
+        "office_id": 1,
         "division_name": "Social Advocacy and Training Divisions"
     },
     {
         "id": 8,
+        "office_id": 1,
         "division_name": "Marketing and Business Development Department"
-    },
-    {
-        "id": 9,
-        "division_name": "Bids and Awards Committee"
     }
 ]

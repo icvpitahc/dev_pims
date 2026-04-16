@@ -47,9 +47,41 @@
         .icon-docs { color: #28a745; }
         .icon-csm { color: #ffc107; }
         .icon-hr { color: #dc3545; }
-        .icon-finance { color: #17a2b8; }
+        .icon-laboratory { color: #17a2b8; }
         .icon-ict { color: #343a40; }
         .icon-issuances { color: #fd7e14; }
+
+        .btn-issuances {
+            background-color: #fd7e14;
+            border-color: #fd7e14;
+            color: #fff;
+        }
+        .btn-issuances:hover {
+            background-color: #e06d0a;
+            border-color: #e06d0a;
+            color: #fff;
+        }
+        .btn-issuances:focus {
+            background-color: #e06d0a;
+            border-color: #e06d0a;
+            color: #fff;
+        }
+
+        .btn-laboratory {
+            background-color: #17a2b8;
+            border-color: #17a2b8;
+            color: #fff;
+        }
+        .btn-laboratory:hover {
+            background-color: #138496;
+            border-color: #138496;
+            color: #fff;
+        }
+        .btn-laboratory:focus {
+            background-color: #138496;
+            border-color: #138496;
+            color: #fff;
+        }
 
     </style>
     <div>
@@ -76,7 +108,7 @@
                             <i class="fas fa-gavel icon icon-bids"></i>
                             <h5 class="module-title">Bids and Awards</h5>
                             <p class="module-description">Manage procurement processes and awards.</p>
-                            <a href="#" class="btn btn-outline-primary disabled">Coming Soon</a>
+                            <a href="#" class="btn btn-outline-secondary disabled">Coming Soon</a>
                         </div>
                     </div>
                     <div class="col-md-3 mb-4">
@@ -92,7 +124,7 @@
                             <i class="fas fa-file-signature icon icon-docs"></i>
                             <h5 class="module-title">Document Tracking</h5>
                             <p class="module-description">Trace and monitor official documents.</p>
-                            <a href="{{ route('document-tracking-dashboard') }}" class="btn btn-success">Go to Module</a>
+                            <a href="{{ route('list-documents') }}" class="btn btn-success">Go to Module</a>
                         </div>
                     </div>
                     <div class="col-md-3 mb-4">
@@ -100,7 +132,7 @@
                             <i class="fas fa-smile-beam icon icon-csm"></i>
                             <h5 class="module-title">Client Satisfaction</h5>
                             <p class="module-description">Measure and analyze client feedback.</p>
-                            <a href="{{ route('css-results', ['param' => 2025]) }}" class="btn btn-warning">Go to Module</a>
+                            <a href="{{ route('css-results', ['param' => $latestCssYear]) }}" class="btn btn-warning">Go to Module</a>
                         </div>
                     </div>
                     <div class="col-md-3 mb-4">
@@ -108,15 +140,15 @@
                             <i class="fas fa-users-cog icon icon-hr"></i>
                             <h5 class="module-title">Human Resource</h5>
                             <p class="module-description">Manage employee information and services.</p>
-                            <a href="#" class="btn btn-outline-danger disabled">Coming Soon</a>
+                            <a href="#" class="btn btn-outline-secondary disabled">Coming Soon</a>
                         </div>
                     </div>
                     <div class="col-md-3 mb-4">
                         <div class="module-card">
-                            <i class="fas fa-file-invoice-dollar icon icon-finance"></i>
-                            <h5 class="module-title">Finance</h5>
-                            <p class="module-description">Handle financial records and transactions.</p>
-                            <a href="#" class="btn btn-outline-info disabled">Coming Soon</a>
+                            <i class="fas fa-flask icon icon-laboratory"></i>
+                            <h5 class="module-title">Laboratory</h5>
+                            <p class="module-description">Manage laboratory testing projects.</p>
+                            <a href="{{ route('laboratory') }}" class="btn btn-laboratory">Go to Module</a>
                         </div>
                     </div>
                     <div class="col-md-3 mb-4">
@@ -132,7 +164,7 @@
                             <i class="fas fa-bullhorn icon icon-issuances"></i>
                             <h5 class="module-title">Issuances</h5>
                             <p class="module-description">Disseminate official announcements.</p>
-                            <a href="{{ route('list-issuances') }}" class="btn btn-orange">Go to Module</a>
+                            <a href="{{ route('list-issuances') }}" class="btn btn-issuances">Go to Module</a>
                         </div>
                     </div>
                 </div>

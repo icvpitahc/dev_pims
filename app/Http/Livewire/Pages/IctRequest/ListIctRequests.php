@@ -17,6 +17,7 @@ use App\Exports\IctRequestsExport;
 class ListIctRequests extends Component
 {
     use WithPagination;
+    protected $paginationTheme = 'bootstrap';
     //Page
     public $paginate = 10;
     public $searchInput;

@@ -9,7 +9,7 @@
                     <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
                         <li class="breadcrumb-item"><a href="{{ route('module-selector') }}">Module</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('css-results', ['param' => 2024]) }}">Client Satisfaction Measurement</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('css-results', ['param' => $latestCssYear]) }}">Client Satisfaction Measurement</a></li>
                         <li class="breadcrumb-item"><a href="{{ route('list-css-responses') }}">List of CSM Responses</a></li>
                         <li class="breadcrumb-item active">CSM Response</li>
                     </ol>

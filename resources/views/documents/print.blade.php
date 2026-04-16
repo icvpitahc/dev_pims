@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Print Document</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ asset('css/bootstrap4-6-2.min.css') }}">
     <style>
         @media print {
             body {
@@ -50,10 +50,16 @@
         <hr>
         <div class="row">
             <div class="col-8">
+                <div class="row invoice-info mb-2">
+                    <div class="col-12">
+                        <strong>Document Title:</strong><br>
+                        <span style="font-size: 1.5rem;">{{ $document->document_title }}</span>
+                    </div>
+                </div>
                 <div class="row invoice-info">
                     <div class="col-sm-6 invoice-col">
-                        <strong>Office of Origin:</strong><br>
-                        {{ $document->division->division_name }}
+                        <strong>Document Route:</strong><br>
+                        {{ $document->documentRoute->document_route_name }}
                     </div>
                     <div class="col-sm-6 invoice-col">
                         <strong>Document Date:</strong><br>
@@ -66,8 +72,8 @@
                         {{ $document->document_type->document_type_name }}
                     </div>
                     <div class="col-sm-6 invoice-col">
-                        <strong>Document Title:</strong><br>
-                        {{ $document->document_title }}
+                        <strong>Deadline:</strong><br>
+                        {{ $document->expected_completion_date ? \Carbon\Carbon::parse($document->expected_completion_date)->format('M d, Y') : '(Not set)' }}
                     </div>
                 </div>
                 <div class="row invoice-info">
@@ -85,10 +91,6 @@
                         <strong>Attachments:</strong><br>
                         {{ $document->specify_attachments ?? '(No attachments)' }}
                     </div>
-                    <div class="col-sm-6 invoice-col">
-                        <strong>Deadline:</strong><br>
-                        {{ $document->expected_completion_date ? \Carbon\Carbon::parse($document->expected_completion_date)->format('M d, Y') : '(Not set)' }}
-                    </div>
                 </div>
                 @if($document->extremely_urgent_id == 1)
                 <div class="row invoice-info mt-4">
@@ -98,8 +100,8 @@
                 </div>
                 @endif
             </div>
-            <div class="col-4 d-flex flex-column align-items-center justify-content-center">
-                <img src="https://barcode.tec-it.com/barcode.ashx?data={{ route('documents.public.show', ['tracking_number' => Crypt::encryptString($document->document_reference_code)]) }}&code=QRCode&dpi=96" alt="qrcode"/>
+            <div class="col-4 d-flex flex-column align-items-center justify-content-start">
+                <img src="{{ route('qr.code.generate', ['data' => base64_encode(route('documents.public.show', ['tracking_number' => Crypt::encryptString($document->document_reference_code)]))]) }}" alt="qrcode" style="margin-left: 5px;"/>
                 <p class="lead mt-2">Tracking #: {{ $document->document_reference_code }}</p>
             </div>
         </div>
@@ -110,37 +112,46 @@
             <table class="table table-bordered">
                 <thead class="thead-light">
                     <tr style="text-align: center; vertical-align: middle;">
-                        <th>Date Created/Received</th>
-                        <th>Date Forwarded</th>
-                        <th>From</th>
-                        <th>To</th>
-                        <th>Action/Remarks</th>
-                        <th>Name/Signature</th>
+                        <th style="width: 18%;">Date Created/Received</th>
+                        <th style="width: 18%;">Date Forwarded</th>
+                        <th style="width: 7%;">From</th>
+                        <th style="width: 7%;">To</th>
+                        <th style="width: 35%;">Action/Remarks</th>
+                        <th style="width: 15%;">Name/Signature</th>
                     </tr>
                 </thead>
                 <tbody id="routing-history-table-body">
-                    @if ($document->logs)
-                        @foreach ($document->logs->whereNotNull('action_id') as $log)
-                            <tr>
-                                <td>
-                                    @if ($loop->first)
-                                        Created at {{ $log->created_at->format('M d, Y h:i A') }} by {{ $log->userCreated->signature_name }}
-                                    @else
-                                        Received at {{ $log->created_at->format('M d, Y h:i A') }} by {{ $log->userCreated->signature_name ?? '' }}
-                                    @endif
-                                </td>
-                                <td>
-                                    @if ($log->forwarded_date)
-                                        Forwarded at {{ $log->forwarded_date->format('M d, Y h:i A') }} by {{ $log->userForwarded->signature_name ?? '' }}
-                                    @endif
-                                </td>
-                                <td>{{ $log->fromDivision->division_name }}</td>
-                                <td>{{ $log->toDivision->division_name ?? '' }}</td>
-                                <td>{{ $log->remarks }}</td>
-                                <td>{{ $log->userForwarded->signature_name ?? '' }}</td>
+                    @forelse ($document->logs as $log)
+                        <tr>
+                            <td>
+                                @if ($loop->first)
+                                    Created at {{ $log->created_at->format('M d, Y h:i A') }} by {{ $log->userCreated->signature_name }}
+                                @else
+                                    Received at {{ $log->created_at->format('M d, Y h:i A') }} by {{ $log->userCreated->signature_name ?? '' }}
+                                @endif
+                            </td>
+                            <td>
+                                @if ($log->forwarded_date)
+                                    Forwarded at {{ $log->forwarded_date->format('M d, Y h:i A') }} by {{ $log->userForwarded->signature_name ?? '' }}
+                                @endif
+                            </td>
+                            <td>{{ $log->fromDocumentRoute->initials }}</td>
+                            <td>{{ $log->toDocumentRoute->initials ?? '' }}</td>
+                            <td>{{ $log->remarks }}</td>
+                            <td>{{ $log->userForwarded->signature_name ?? '' }}</td>
+                        </tr>
+                    @empty
+                        @if (isset($blankHistoryMode) && $blankHistoryMode)
+                            <tr style="height: 38px;"> {{-- Match rowHeight from JS --}}
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
+                                <td>&nbsp;</td>
                             </tr>
-                        @endforeach
-                    @endif
+                        @endif
+                    @endforelse
                 </tbody>
             </table>
         </div>
@@ -151,7 +162,7 @@
             // Use a slight delay to ensure all content is rendered before calculating height
             setTimeout(function() {
                 const tableBody = document.getElementById('routing-history-table-body');
-                const rowHeight = 38; // Approximate height of a row in pixels, adjust if necessary
+                const rowHeight = 26; // Approximate height of a row in pixels, adjust if necessary
                 const a4Height = 1123; // A4 height in pixels at 96 DPI for portrait mode
 
                 // Use scrollHeight on the body for a more accurate measure of total content height
@@ -169,6 +180,11 @@
                     // Calculate the empty space on the final page
                     remainingHeight = a4Height - contentOnFinalPage;
                 }
+
+                // Safety margin to prevent spillover to a new page due to slight calculation errors
+                // or browser rendering differences.
+                const safetyMargin = 50;
+                remainingHeight -= safetyMargin;
 
                 const rowsToAdd = Math.floor(remainingHeight / rowHeight);
 

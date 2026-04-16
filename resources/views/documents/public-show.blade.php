@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document Tracking - {{ $document->document_reference_code }}</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ asset('css/bootstrap5.min.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
         body {
@@ -97,7 +97,7 @@
             @if($document->status == 'Pending') header-card-pending @endif
             @if($document->status == 'Ongoing') header-card-ongoing @endif
             @if($document->status == 'Completed') header-card-completed @endif
-            @if($document->status == 'Discarded') header-card-discarded @endif
+            @if($document->status == 'Cancelled') header-card-discarded @endif
         ">
             <div class="card-body text-center">
                 <h2 class="h4 mb-1"><strong>{{ $document->document_title }}</strong></h2>
@@ -112,14 +112,14 @@
                     @if($document->status == 'Pending') badge-info @endif
                     @if($document->status == 'Ongoing') badge-warning @endif
                     @if($document->status == 'Completed') badge-success @endif
-                    @if($document->status == 'Discarded') badge-danger @endif
+                    @if($document->status == 'Cancelled') badge-danger @endif
                 ">{{ $document->status }}</span>
             </div>
             <div class="card-body">
                 <div class="row">
                     <div class="col-md-6 mb-3">
-                        <strong>Office of Origin:</strong><br>
-                        {{ $document->division->division_name }}
+                        <strong>Origin:</strong><br>
+                        {{ $document->documentRoute->document_route_name ?? 'N/A' }}
                     </div>
                     <div class="col-md-6 mb-3">
                         <strong>Date Created:</strong><br>
@@ -162,18 +162,18 @@
                 <div class="timeline">
                     @if ($document->logs)
                         @foreach ($document->logs as $log)
-                            <div class="timeline-item @if($loop->last && ($document->status == 'Completed' || $document->status == 'Discarded')) no-line @endif">
+                            <div class="timeline-item @if($loop->last && ($document->status == 'Completed' || $document->status == 'Cancelled')) no-line @endif">
                                 <div class="timeline-icon
                                     @if ($loop->last)
                                         @if($document->status == 'Pending') bg-info @endif
                                         @if($document->status == 'Ongoing') bg-warning @endif
                                         @if($document->status == 'Completed') bg-success @endif
-                                        @if($document->status == 'Discarded') bg-danger @endif
+                                        @if($document->status == 'Cancelled') bg-danger @endif
                                     @endif
                                 ">
                                     @if ($loop->last)
                                         @if($document->status == 'Completed') <i class="fas fa-check"></i>
-                                        @elseif($document->status == 'Discarded') <i class="fas fa-trash-alt"></i>
+                                        @elseif($document->status == 'Cancelled') <i class="fas fa-trash-alt"></i>
                                         @elseif($document->status == 'Pending') <i class="fas fa-clock"></i>
                                         @else <i class="fas fa-arrow-down"></i>
                                         @endif
@@ -186,26 +186,26 @@
                                         @if($document->status == 'Pending') bg-info-light text-dark @endif
                                         @if($document->status == 'Ongoing') bg-warning-light text-dark @endif
                                         @if($document->status == 'Completed') bg-success-light text-dark @endif
-                                        @if($document->status == 'Discarded') bg-danger-light text-dark @endif
+                                        @if($document->status == 'Cancelled') bg-danger-light text-dark @endif
                                     @endif
                                 ">
                                     <p class="mb-1">
-                                        <strong>From:</strong> {{ $log->fromDivision->division_name }}<br>
-                                        <strong>To:</strong> {{ $log->toDivision->division_name ?? '' }}
+                                        <strong>From:</strong> {{ $log->fromDocumentRoute->document_route_name ?? 'N/A' }}<br>
+                                        <strong>To:</strong> {{ $log->toDocumentRoute->document_route_name ?? 'N/A' }}
                                     </p>
                                     <p class="mb-1"><strong>Action/Remarks:</strong> {{ $log->remarks }}</p>
                                     @if ($loop->first)
                                         <small class="text-muted">
-                                            <i class="far fa-clock mr-1"></i>Created: {{ $document->created_at->format('M d, Y, h:i A') }} by {{ $log->userCreated->signature_name }}
+                                            <i class="far fa-clock me-1"></i>Created: {{ $document->created_at->format('M d, Y, h:i A') }} by {{ $log->userCreated->signature_name }}
                                         </small>
                                     @else
                                         <small class="text-muted">
-                                            <i class="far fa-check-circle mr-1"></i>Received: {{ $log->created_at->format('M d, Y, h:i A') }} by {{ $log->userCreated->signature_name }}
+                                            <i class="far fa-check-circle me-1"></i>Received: {{ $log->created_at->format('M d, Y, h:i A') }} by {{ $log->userCreated->signature_name }}
                                         </small>
                                         @if($log->forwarded_date)
                                         <br>
                                         <small class="text-muted">
-                                            <i class="far fa-clock mr-1"></i>Forwarded: {{ $log->forwarded_date->format('M d, Y, h:i A') }} by {{ $log->userForwarded->signature_name ?? '' }}
+                                            <i class="far fa-clock me-1"></i>Forwarded: {{ $log->forwarded_date->format('M d, Y, h:i A') }} by {{ $log->userForwarded->signature_name ?? '' }}
                                         </small>
                                         @endif
                                     @endif
@@ -221,7 +221,7 @@
     </div>
 
     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('js/bootstrap5.bundle.min.js') }}"></script>
     <script src="{{ asset('plugins/toastr/toastr.min.js') }}"></script>
     @livewireScripts
     <script>

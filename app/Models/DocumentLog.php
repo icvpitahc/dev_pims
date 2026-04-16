@@ -15,8 +15,8 @@ class DocumentLog extends Model implements Auditable
         'document_id',
         'status_type_id',
         'action_id',
-        'from_division_id',
-        'to_division_id',
+        'from_id', // Updated
+        'to_id', // Updated
         'remarks',
         'created_by',
         'updated_by',
@@ -32,14 +32,14 @@ class DocumentLog extends Model implements Auditable
         'forwarded_date' => 'datetime',
     ];
 
-    public function toDivision()
+    public function toDocumentRoute() // Updated
     {
-        return $this->belongsTo(Division::class, 'to_division_id');
+        return $this->belongsTo(DocumentRoute::class, 'to_id');
     }
 
-    public function fromDivision()
+    public function fromDocumentRoute() // Updated
     {
-        return $this->belongsTo(Division::class, 'from_division_id');
+        return $this->belongsTo(DocumentRoute::class, 'from_id');
     }
 
     public function userCreated()

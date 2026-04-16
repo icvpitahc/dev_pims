@@ -13,9 +13,19 @@ class Post extends Model
         'title',
         'content',
         'file_name',
+        'link_meta',
         'created_by',
         'updated_by',
     ];
+
+    protected $casts = [
+        'link_meta' => 'array',
+    ];
+
+    public function attachments()
+    {
+        return $this->hasMany(PostAttachment::class);
+    }
 
     public function comments()
     {

@@ -18,7 +18,8 @@ class Document extends Model implements Auditable
         'document_title',
         'specify_attachments',
         'note',
-        'division_id',
+        'document_route_id', // Updated
+        'office_id', // New
         'created_by',
         'deleted_by',
         'extremely_urgent_id',
@@ -30,9 +31,14 @@ class Document extends Model implements Auditable
         return $this->belongsTo(DocumentType::class);
     }
 
-    public function division()
+    public function office() // New relationship
     {
-        return $this->belongsTo(Division::class);
+        return $this->belongsTo(Office::class);
+    }
+
+    public function documentRoute() // New relationship
+    {
+        return $this->belongsTo(DocumentRoute::class);
     }
 
     public function document_sub_type()
@@ -70,10 +76,10 @@ class Document extends Model implements Auditable
         $log = $this->latestActiveLog ?? $this->latestLog;
 
         if ($log) {
-            if ($log->toDivision) {
-                return $log->toDivision->division_name;
+            if ($log->toDocumentRoute) {
+                return $log->toDocumentRoute->route_name;
             }
-            return $log->fromDivision->division_name;
+            return $log->fromDocumentRoute->route_name;
         }
 
         return 'N/A';
@@ -87,12 +93,13 @@ class Document extends Model implements Auditable
             }
 
             if ($this->latestLog->action_id == 2) {
-                return 'Discarded';
+                return 'Cancelled';
             }
 
             if (auth()->check()) {
                 $user = auth()->user();
-                if ($this->latestActiveLog && $this->latestActiveLog->to_division_id == $user->division_id) {
+                $userDocumentRoutes = DocumentTrackingRole::where('user_id', $user->id)->pluck('document_route_id')->toArray();
+                if ($this->latestActiveLog && in_array($this->latestActiveLog->to_id, $userDocumentRoutes)) { // Updated
                     return 'Pending';
                 }
             } else {
@@ -115,9 +122,10 @@ class Document extends Model implements Auditable
         }
 
         $activeLog = $this->latestActiveLog;
+        $userDocumentRoutes = DocumentTrackingRole::where('user_id', $user->id)->pluck('document_route_id')->toArray(); // New
 
         return $activeLog &&
-               $activeLog->to_division_id == $user->division_id &&
+               in_array($activeLog->to_id, $userDocumentRoutes) && // Updated
                is_null($activeLog->received_date);
     }
 
@@ -129,9 +137,10 @@ class Document extends Model implements Auditable
         }
 
         $activeLog = $this->latestActiveLog;
+        $userDocumentRoutes = DocumentTrackingRole::where('user_id', $user->id)->pluck('document_route_id')->toArray(); // New
 
         return $activeLog &&
-               $activeLog->from_division_id == $user->division_id &&
+               in_array($activeLog->from_id, $userDocumentRoutes) && // Updated
                is_null($activeLog->action_id);
     }
 

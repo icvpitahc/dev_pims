@@ -1,6 +1,6 @@
 <div>
-  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <script type="text/javascript" src="{{ asset('js/chart.js') }}"></script> 
+  <script src="{{ asset('js/chartjs-plugin-datalabels.min.js') }}"></script>
   
 <div>    
     <div>
@@ -52,31 +52,29 @@
                                 <button class="btn btn-success float-right mr-2"><i class="fas fa-sync-alt mr-2"></i>Reset</button>
                             </div>
                             <div class="card-body">
-                              <label class="my-1 mr-2">Year</label>
-                              <a href="{{ route('css-results', ['param' => 2025]) }}" class="btn {{ $param==2025 ? 'btn-success' : 'btn-secondary' }} btn-lg btn-block">2025</a>
-                              <a href="{{ route('css-results', ['param' => 2024]) }}" class="btn {{ $param==2024 ? 'btn-success' : 'btn-secondary' }} btn-lg btn-block">2024</a>
-                              <a href="{{ route('css-results', ['param' => 2023]) }}" class="btn {{ $param==2023 ? 'btn-success' : 'btn-secondary' }} btn-lg btn-block">2023</a>
-                              <a href="{{ route('css-results', ['param' => 2022]) }}" class="btn {{ $param==2022 ? 'btn-success' : 'btn-secondary' }} btn-lg btn-block">2022</a>
+                              <div id="year-filter-container">
+                                  <div class="text-center p-3"><i class="fas fa-spinner fa-spin"></i> Loading years...</div>
+                              </div>
                               <hr>
                               <label class="my-1 mr-2">Central Office</label>
-                              <a href="{{ route('css-results', ['param' => 2025]) }}" class="btn btn-success btn-lg btn-block">PITAHC Overall</a>                  
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 0]) }}" class="btn btn-secondary btn-lg btn-block">PITAHC Central Office Only</a>
+                              <a href="{{ route('css-results', ['param' => $latestCssYear]) }}" class="btn btn-success btn-lg btn-block">PITAHC Overall</a>
+                              <a href="{{ route('css-results-transacting-office', ['param1' => $latestCssYear, 'param2' => 0]) }}" class="btn btn-secondary btn-lg btn-block">PITAHC Central Office Only</a>
                               <hr>
                               <label class="my-1 mr-2">Divisions and Department</label>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 1]) }}" class="btn btn-secondary btn-lg btn-block">Research and Development Division</a>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 2]) }}" class="btn btn-secondary btn-lg btn-block">Standards and Accreditation Division</a>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 3]) }}" class="btn btn-secondary btn-lg btn-block">Social Advocacy and Training Division</a>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 4]) }}" class="btn btn-secondary btn-lg btn-block">Finance Division</a>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 5]) }}" class="btn btn-secondary btn-lg btn-block">Management Services Division</a>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 6]) }}" class="btn btn-secondary btn-lg btn-block">Administrative Division</a>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 10]) }}" class="btn btn-secondary btn-lg btn-block">Bids and Awards Committee</a>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 11]) }}" class="btn btn-secondary btn-lg btn-block">Office of the Director General</a>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 12]) }}" class="btn btn-secondary btn-lg btn-block">Business Development Department</a>
+                              <a href="{{ route('css-results-transacting-office', ['param1' => $latestCssYear, 'param2' => 1]) }}" class="btn btn-secondary btn-lg btn-block">Research and Development Division</a>
+                              <a href="{{ route('css-results-transacting-office', ['param1' => $latestCssYear, 'param2' => 2]) }}" class="btn btn-secondary btn-lg btn-block">Standards and Accreditation Division</a>
+                              <a href="{{ route('css-results-transacting-office', ['param1' => $latestCssYear, 'param2' => 3]) }}" class="btn btn-secondary btn-lg btn-block">Social Advocacy and Training Division</a>
+                              <a href="{{ route('css-results-transacting-office', ['param1' => $latestCssYear, 'param2' => 4]) }}" class="btn btn-secondary btn-lg btn-block">Finance Division</a>
+                              <a href="{{ route('css-results-transacting-office', ['param1' => $latestCssYear, 'param2' => 5]) }}" class="btn btn-secondary btn-lg btn-block">Management Services Division</a>
+                              <a href="{{ route('css-results-transacting-office', ['param1' => $latestCssYear, 'param2' => 6]) }}" class="btn btn-secondary btn-lg btn-block">Administrative Division</a>
+                              <a href="{{ route('css-results-transacting-office', ['param1' => $latestCssYear, 'param2' => 10]) }}" class="btn btn-secondary btn-lg btn-block">Bids and Awards Committee</a>
+                              <a href="{{ route('css-results-transacting-office', ['param1' => $latestCssYear, 'param2' => 11]) }}" class="btn btn-secondary btn-lg btn-block">Office of the Director General</a>
+                              <a href="{{ route('css-results-transacting-office', ['param1' => $latestCssYear, 'param2' => 12]) }}" class="btn btn-secondary btn-lg btn-block">Business Development Department</a>
                               <hr>
                               <label class="my-1 mr-2">Herbal Processing Plants</label>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 7]) }}" class="btn btn-secondary btn-lg btn-block">Cagayan Valley Herbal Processing Plants</a>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 8]) }}" class="btn btn-secondary btn-lg btn-block">Tacloban Herbal Processing Plants</a>
-                              <a href="{{ route('css-results-transacting-office', ['param1' => 2025, 'param2' => 9]) }}" class="btn btn-secondary btn-lg btn-block">Davao Herbal Processing Plants</a>
+                              <a href="{{ route('css-results-transacting-office', ['param1' => $latestCssYear, 'param2' => 7]) }}" class="btn btn-secondary btn-lg btn-block">Cagayan Valley Herbal Processing Plants</a>
+                              <a href="{{ route('css-results-transacting-office', ['param1' => $latestCssYear, 'param2' => 8]) }}" class="btn btn-secondary btn-lg btn-block">Tacloban Herbal Processing Plants</a>
+                              <a href="{{ route('css-results-transacting-office', ['param1' => $latestCssYear, 'param2' => 9]) }}" class="btn btn-secondary btn-lg btn-block">Davao Herbal Processing Plants</a>
                           </div>
 
                         </div>
@@ -549,7 +547,39 @@ window.onload = function() {
     updateChartI();
     updateChartJ();
     updateChartK();
+    renderYearFilter();
   };
+
+async function renderYearFilter() {
+    const container = document.getElementById('year-filter-container');
+    if (!container) return;
+
+    try {
+        const app_url = '{{ env('APP_URL') }}';
+        const response = await fetch(`${app_url}/pages/css/results/available-years`);
+        const data = await response.json();
+        const years = data.years;
+        const activeYear = "{{ $param }}";
+
+        let html = '<label class="my-1 mr-2">Year</label>';
+        
+        if (years.length === 0) {
+            html += '<p class="text-muted">No data available</p>';
+        } else {
+            years.forEach(year => {
+                const btnClass = (year == activeYear) ? 'btn-success' : 'btn-secondary';
+                const url = `${app_url}/pages/css/results/css-results/${year}`;
+                html += `<a href="${url}" class="btn ${btnClass} btn-lg btn-block mb-2">${year}</a>`;
+            });
+        }
+
+        container.innerHTML = html;
+
+    } catch (error) {
+        console.error('Failed to load years:', error);
+        container.innerHTML = '<p class="text-danger">Error loading years.</p>';
+    }
+}
 
 function generateChart() {
   generateChartA();

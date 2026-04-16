@@ -27,7 +27,7 @@
                                 <div>
                                     <h3 class="font-weight-bold">{{ $totalDocumentsInvolved }}</h3>
                                     <p class="mb-0">Total Documents Involved</p>
-                                    <small>All documents involving your division.</small>
+                                    <small>All documents involving your assigned routes.</small>
                                 </div>
                                 <div class="icon">
                                     <i class="fas fa-sitemap"></i>
@@ -43,7 +43,7 @@
                                 <div>
                                     <h3 class="font-weight-bold">{{ $totalDocumentsCreated }}</h3>
                                     <p class="mb-0">Total Documents Created</p>
-                                    <small>All documents initiated by your division.</small>
+                                    <small>All documents initiated by your assigned routes.</small>
                                 </div>
                                 <div class="icon">
                                     <i class="fas fa-file-alt"></i>
@@ -106,7 +106,7 @@
                             <div class="d-flex justify-content-between">
                                 <div>
                                     <h3 class="font-weight-bold">{{ $discardedDocuments }}<sup style="font-size: 1rem">({{ $discardedPercentage }}%)</sup></h3>
-                                    <p class="mb-0">Discarded</p>
+                                    <p class="mb-0">Cancelled</p>
                                     <small>Documents that have been cancelled or voided.</small>
                                 </div>
                                 <div class="icon">
@@ -143,7 +143,7 @@
                         </div>
                     </div>
 
-                    <div class="collapse @if($filterStatus || $filterOrigin || $filterDocumentType) show @endif" id="advancedFilters">
+                    <div class="collapse @if($filterStatus || $filterDocumentRoute || $filterDocumentType) show @endif" id="advancedFilters">
                         <div class="card card-body bg-light mb-3">
                             <div class="row">
                                 <div class="col-md-4">
@@ -154,17 +154,17 @@
                                             <option value="Pending">Pending</option>
                                             <option value="Ongoing">Ongoing</option>
                                             <option value="Completed">Completed</option>
-                                            <option value="Discarded">Discarded</option>
+                                            <option value="Cancelled">Cancelled</option>
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
                                     <div class="form-group">
-                                        <label>Office of Origin</label>
-                                        <select class="form-control" wire:model="filterOrigin">
+                                        <label>Document Route</label>
+                                        <select class="form-control" wire:model="filterDocumentRoute">
                                             <option value="">All</option>
-                                            @foreach($filterDivisions as $division)
-                                                <option value="{{ $division->id }}">{{ $division->division_name }}</option>
+                                            @foreach($filterDocumentRoutes as $route)
+                                                <option value="{{ $route->id }}">{{ $route->document_route_name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -195,8 +195,8 @@
                                     <th style="text-align: center">Document Title</th>
                                     <th style="text-align: center">Document Type</th>
                                     <th style="text-align: center">Origin</th>
-                                    <th style="text-align: center">Current Location</th>
-                                    <th style="text-align: center">Created</th>
+                                    <th style="text-align: center">Current Route</th>
+                                    <th style="text-align: center">Updated At</th>
                                     <th style="text-align: center">Due Date</th>
                                 </tr>
                             </thead>
@@ -206,7 +206,7 @@
                                         @if($document->status == 'Pending') table-info @endif
                                         @if($document->status == 'Ongoing') table-warning @endif
                                         @if($document->status == 'Completed') table-success @endif
-                                        @if($document->status == 'Discarded') table-danger @endif
+                                        @if($document->status == 'Cancelled') table-danger @endif
                                         @if($document->extremely_urgent_id == 1) urgent-row @endif
                                     ">
                                         <td style="text-align: center; white-space: nowrap;">
@@ -218,17 +218,17 @@
                                             </button>
                                         </td>
                                         <td style="text-align: center">{{ $document->status }}</td>
-                                        <td style="text-align: center">{{ $document->document_reference_code }}</td>
-                                        <td style="text-align: center">{{ $document->document_title }}</td>
+                                        <td style="text-align: center; white-space: nowrap;">{{ $document->document_reference_code }}</td>
+                                        <td style="text-align: left">{{ $document->document_title }}</td>
                                         <td style="text-align: center">{{ $document->document_type->document_type_name }}</td>
-                                        <td style="text-align: center">{{ $this->getDivisionInitials($document->division->division_name) }}</td>
-                                        <td style="text-align: center">{{ $this->getDivisionInitials($document->current_location) }}</td>
-                                        <td style="text-align: center">{{ $document->created_at->format('M d, Y h:i A') }}</td>
+                                        <td style="text-align: center">{{ $document->documentRoute->document_route_name ?? 'N/A' }}</td>
+                                        <td style="text-align: center">{{ $this->getRouteInitials($document->latestActiveLog->toDocumentRoute->document_route_name ?? 'N/A') }}</td>
+                                        <td style="text-align: center">{{ $document->latestLog ? $document->latestLog->updated_at->format('M d, Y h:i A') : ($document->created_at ? $document->created_at->format('M d, Y h:i A') : 'N/A') }}</td>
                                         <td style="text-align: center">{{ $document->expected_completion_date ? \Carbon\Carbon::parse($document->expected_completion_date)->format('M d, Y') : '' }}</td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="8" class="text-center">No documents found.</td>
+                                        <td colspan="9" class="text-center">No documents found.</td>
                                     </tr>
                                 @endforelse
                             </tbody>
@@ -254,7 +254,7 @@
                                 @if($selectedDocument->status == 'Pending') badge-info @endif
                                 @if($selectedDocument->status == 'Ongoing') badge-warning @endif
                                 @if($selectedDocument->status == 'Completed') badge-success @endif
-                                @if($selectedDocument->status == 'Discarded') badge-danger @endif
+                                @if($selectedDocument->status == 'Cancelled') badge-danger @endif
                             ">{{ $selectedDocument->status }}</span>
                         @endif
                     </h5>
@@ -266,10 +266,16 @@
                     @if ($selectedDocument)
                         <div class="row">
                             <div class="col-8">
+                                <div class="row invoice-info mb-3">
+                                    <div class="col-12">
+                                        <strong>Document Title:</strong><br>
+                                        <span style="font-size: 1.5rem;">{{ $selectedDocument->document_title }}</span>
+                                    </div>
+                                </div>
                                 <div class="row invoice-info">
                                     <div class="col-sm-6 invoice-col">
-                                        <strong>Office of Origin:</strong><br>
-                                        {{ $selectedDocument->division->division_name }}
+                                        <strong>Origin:</strong><br>
+                                        {{ $selectedDocument->documentRoute->document_route_name ?? 'N/A' }}
                                     </div>
                                     <div class="col-sm-6 invoice-col">
                                         <strong>Document Date:</strong><br>
@@ -282,8 +288,8 @@
                                         {{ $selectedDocument->document_type->document_type_name }}
                                     </div>
                                     <div class="col-sm-6 invoice-col">
-                                        <strong>Document Title:</strong><br>
-                                        {{ $selectedDocument->document_title }}
+                                        <strong>Deadline:</strong><br>
+                                        {{ $selectedDocument->expected_completion_date ? \Carbon\Carbon::parse($selectedDocument->expected_completion_date)->format('M d, Y') : '(Not set)' }}
                                     </div>
                                 </div>
                                 <div class="row invoice-info mt-3">
@@ -301,10 +307,6 @@
                                         <strong>Attachments:</strong><br>
                                         {{ $selectedDocument->specify_attachments ?? '(No attachments)' }}
                                     </div>
-                                    <div class="col-sm-6 invoice-col">
-                                        <strong>Deadline:</strong><br>
-                                        {{ $selectedDocument->expected_completion_date ? \Carbon\Carbon::parse($selectedDocument->expected_completion_date)->format('M d, Y') : '(Not set)' }}
-                                    </div>
                                 </div>
                                 @if($selectedDocument->extremely_urgent_id == 1)
                                 <div class="row invoice-info mt-4">
@@ -314,8 +316,8 @@
                                 </div>
                                 @endif
                             </div>
-                            <div class="col-4 d-flex flex-column align-items-center justify-content-center">
-                                <img src="https://barcode.tec-it.com/barcode.ashx?data={{ route('documents.public.show', ['tracking_number' => \Crypt::encryptString($selectedDocument->document_reference_code)]) }}&code=QRCode&dpi=96" alt="qrcode"/>
+                            <div class="col-4 d-flex flex-column align-items-center justify-content-start">
+                                <img src="{{ route('qr.code.generate', ['data' => base64_encode(route('documents.public.show', ['tracking_number' => \Crypt::encryptString($selectedDocument->document_reference_code)]))]) }}" alt="qrcode" style="margin-left: 5px;"/>
                                 <p class="lead mt-2">Tracking #: {{ $selectedDocument->document_reference_code }}</p>
                             </div>
                         </div>
@@ -326,12 +328,12 @@
                             <table class="table table-bordered">
                                 <thead class="thead-light">
                                     <tr style="text-align: center; vertical-align: middle;">
-                                        <th>Date Created/Received</th>
-                                        <th>Date Forwarded</th>
-                                        <th>From</th>
-                                        <th>To</th>
-                                        <th>Action/Remarks</th>
-                                        <th>Name/Signature</th>
+                                        <th style="width: 18%;">Date Created/Received</th>
+                                        <th style="width: 18%;">Date Forwarded</th>
+                                        <th style="width: 7%;">From</th>
+                                        <th style="width: 7%;">To</th>
+                                        <th style="width: 35%;">Action/Remarks</th>
+                                        <th style="width: 15%;">Name/Signature</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -350,9 +352,9 @@
                                                         Forwarded at {{ $log->forwarded_date->format('M d, Y h:i A') }} by {{ $log->userForwarded->signature_name ?? '' }}
                                                     @endif
                                                 </td>
-                                                <td>{{ $log->fromDivision->division_name }}</td>
-                                                <td>{{ $log->toDivision->division_name ?? '' }}</td>
-                                                <td>{{ $log->remarks }}</td>
+                                                <td>{{ $log->fromDocumentRoute->initials ?? 'N/A' }}</td>
+                                                <td>{{ $log->toDocumentRoute->initials ?? 'N/A' }}</td>
+                                                <td style="white-space: pre-wrap;">{{ $log->remarks }}</td>
                                                 <td>{{ $log->userForwarded->signature_name ?? '' }}</td>
                                             </tr>
                                         @endforeach
@@ -366,13 +368,27 @@
                         @if ($selectedDocument)
                             @if ($selectedDocument->isPendingReception())
                                 <div class="text-center">
-                                    <button class="btn btn-primary btn-lg" wire:click.prevent="receiveDocument">
-                                        <i class="fas fa-inbox mr-2"></i> Receive Document
+                                    <button class="btn btn-primary btn-lg" wire:click.prevent="receiveDocument" wire:loading.attr="disabled" wire:target="receiveDocument" :disabled="$isReceivingDocument">
+                                        <span wire:loading wire:target="receiveDocument" class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+                                        <i class="fas fa-inbox mr-2" wire:loading.remove wire:target="receiveDocument"></i> Receive Document
                                     </button>
                                 </div>
                             @elseif ($selectedDocument->isReadyForAction())
                                 <h5 class="mt-4 mb-3">Take Action</h5>
                                 <form wire:submit.prevent="updateDocument">
+                                    @if($userDocumentRoutesCount > 1)
+                                        <div class="form-group">
+                                            <label for="selectedUserDocumentRouteId">Act From Route <span class="text-danger">*</span></label>
+                                            <select class="form-control" id="selectedUserDocumentRouteId" wire:model="selectedUserDocumentRouteId">
+                                                <option value="">Select Route</option>
+                                                @foreach($formDocumentRoutes as $route)
+                                                    <option value="{{ $route->id }}">{{ $route->document_route_name }}</option>
+                                                @endforeach
+                                            </select>
+                                            @error('selectedUserDocumentRouteId') <span class="text-danger">{{ $message }}</span> @enderror
+                                        </div>
+                                    @endif
+
                                     <div class="form-group">
                                         <label for="selectedAction">Action</label>
                                         <select class="form-control" id="selectedAction" wire:model="selectedAction">
@@ -386,14 +402,14 @@
 
                                     @if($selectedAction == 1) <!-- Forward -->
                                     <div class="form-group">
-                                        <label for="edit_to_division_id">Forward To</label>
-                                        <select class="form-control" id="edit_to_division_id" wire:model.defer="edit_to_division_id">
-                                            <option value="">Select Division</option>
-                                            @foreach($formDivisions as $division)
-                                                    <option value="{{ $division->id }}">{{ $division->division_name }}</option>
+                                        <label for="edit_to_id">Forward To <span class="text-danger">*</span></label>
+                                        <select class="form-control" id="edit_to_id" wire:model.defer="edit_to_id">
+                                            <option value="">Select Route</option>
+                                            @foreach($forwardToRoutes as $route)
+                                                    <option value="{{ $route->id }}">{{ $route->document_route_name }}</option>
                                                 @endforeach
                                             </select>
-                                            @error('edit_to_division_id') <span class="text-danger">{{ $message }}</span> @enderror
+                                            @error('edit_to_id') <span class="text-danger">{{ $message }}</span> @enderror
                                         </div>
                                     @endif
 
@@ -412,6 +428,7 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     <a href="{{ $selectedDocument ? route('documents.print', $selectedDocument->id) : '#' }}" target="_blank" class="btn btn-primary">Print</a>
+                    <a href="{{ $selectedDocument ? route('documents.print.blank', $selectedDocument->id) : '#' }}" target="_blank" class="btn btn-info">Print (Blank History)</a>
                 </div>
             </div>
         </div>
@@ -440,7 +457,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="expected_completion_date">Expected Completion Date</label>
+                                    <label for="expected_completion_date">Expected Completion Date <span class="text-danger">*</span></label>
                                     <input type="date" class="form-control" id="expected_completion_date" wire:model="expected_completion_date" min="{{ date('Y-m-d') }}">
                                 </div>
                             </div>
@@ -473,6 +490,18 @@
                                 </div>
                             </div>
                         </div>
+                        @if($userDocumentRoutesCount > 1)
+                            <div class="form-group">
+                                <label for="selectedUserDocumentRouteId">Create For Route <span class="text-danger">*</span></label>
+                                <select class="form-control" id="selectedUserDocumentRouteId" wire:model="selectedUserDocumentRouteId">
+                                    <option value="">Select Route</option>
+                                    @foreach($formDocumentRoutes as $route)
+                                        <option value="{{ $route->id }}">{{ $route->document_route_name }}</option>
+                                    @endforeach
+                                </select>
+                                @error('selectedUserDocumentRouteId') <span class="text-danger">{{ $message }}</span> @enderror
+                            </div>
+                        @endif
                         <div class="form-group">
                             <label for="document_title">Document Title <span class="text-danger">*</span></label>
                             <input type="text" class="form-control" id="document_title" placeholder="Enter document title" wire:model="document_title">
@@ -488,19 +517,15 @@
                             <textarea class="form-control" id="note" rows="3" placeholder="Enter a note" wire:model="note"></textarea>
                             @error('note') <span class="text-danger">{{ $message }}</span> @enderror
                         </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="to_division_id">Forward To <span class="text-danger">*</span></label>
-                                    <select class="form-control" id="to_division_id" wire:model="to_division_id">
-                                        <option value="">Select Division</option>
-                                        @foreach($formDivisions as $division)
-                                            <option value="{{ $division->id }}">{{ $division->division_name }}</option>
-                                        @endforeach
-                                    </select>
-                                    @error('to_division_id') <span class="text-danger">{{ $message }}</span> @enderror
-                                </div>
-                            </div>
+                        <div class="form-group">
+                            <label for="to_id">Forward To <span class="text-danger">*</span></label>
+                            <select class="form-control" id="to_id" wire:model="to_id">
+                                <option value="">Select Route</option>
+                                @foreach($forwardToRoutes as $route)
+                                    <option value="{{ $route->id }}">{{ $route->document_route_name }}</option>
+                                @endforeach
+                            </select>
+                            @error('to_id') <span class="text-danger">{{ $message }}</span> @enderror
                         </div>
                         <div class="form-group">
                             <label for="remarks">Remarks <span class="text-danger">*</span></label>
@@ -586,7 +611,16 @@
         }
     </style>
     <script>
+        const documentPrintRoute = "{{ route('documents.print', ['document' => '__documentId__']) }}";
+
         window.addEventListener('closeModal', event => {
+            $('#createSlipModal').modal('hide');
+        });
+
+        window.addEventListener('document-created-and-print', event => {
+            const documentId = event.detail.documentId;
+            const url = documentPrintRoute.replace('__documentId__', documentId);
+            window.open(url, '_blank');
             $('#createSlipModal').modal('hide');
         });
 

@@ -6087,7 +6087,7 @@ function read_buf(strm, buf, start, size) {
 
 /* ===========================================================================
  * Set match_start to the longest match starting at the given string and
- * return its length. Matches shorter or equal to prev_length are discarded,
+ * return its length. Matches shorter or equal to prev_length are cancelled,
  * in which case the result is equal to prev_length and match_start is
  * garbage.
  * IN assertions: cur_match is the head of the hash chain for the current

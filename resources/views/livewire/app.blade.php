@@ -27,7 +27,7 @@
     <!-- Theme style -->
     <link rel="stylesheet" href="{{ asset('dist/css/adminlte.min.css')}}">
     <!-- Alpine JS -->
-    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
+    <script src="{{ asset('js/alpine.min.js') }}" defer></script>
     
     @yield('third_party_stylesheets')
 
@@ -118,7 +118,7 @@
 <script src="{{ asset('dist/js/adminlte.js')}}"></script>
 
 <!-- Popper -->
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="{{ asset('js/popper.min.js') }}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.13.4/jquery.mask.min.js"></script>
 @yield('third_party_scripts')
 <script>

@@ -2,19 +2,19 @@
 
 namespace App\Http\Livewire\Pages\DocumentTracking;
 
-use App\Models\Division;
 use App\Models\Document;
+use App\Models\DocumentRoute;
 use App\Models\DocumentType;
 use Illuminate\Support\Facades\DB;
 use Livewire\Component;
 
 class Dashboard extends Component
 {
-    public $selectedDivision = '';
+    public $selectedDocumentRoute = '';
     public $selectedDocument;
     public $selectedDocumentLogs;
 
-    public function getDivisionInitials($name)
+    public function getDocumentRouteInitials($name)
     {
         if ($name === 'N/A') {
             return 'N/A';
@@ -23,16 +23,26 @@ class Dashboard extends Component
         return implode('', $matches[0]);
     }
 
+    private function generateColors(int $count): array
+    {
+        $colors = [];
+        for ($i = 0; $i < $count; $i++) {
+            $hue = ($i * 137.508) % 360; // Use golden angle approximation for even distribution
+            $colors[] = "hsla({$hue}, 70%, 60%, 0.7)"; // HSL for distinct colors
+        }
+        return $colors;
+    }
+
     public function viewDocument($documentId)
     {
-        $this->selectedDocument = Document::with(['document_type', 'document_sub_type', 'division'])->find($documentId);
-        $this->selectedDocumentLogs = \App\Models\DocumentLog::with(['fromDivision', 'toDivision', 'userCreated', 'userReceived'])->where('document_id', $documentId)->whereNotNull('action_id')->get();
+        $this->selectedDocument = Document::with(['document_type', 'document_sub_type', 'documentRoute', 'office'])->find($documentId);
+        $this->selectedDocumentLogs = \App\Models\DocumentLog::with(['fromDocumentRoute', 'toDocumentRoute', 'userCreated', 'userReceived'])->where('document_id', $documentId)->whereNotNull('action_id')->get();
         $this->dispatchBrowserEvent('show-view-document-modal');
     }
 
     public function render()
     {
-        $divisions = Division::all();
+        $documentRoutes = DocumentRoute::all();
         $query = Document::query();
 
         $totalDocuments = (clone $query)->count();
@@ -42,7 +52,7 @@ class Dashboard extends Component
         $completedDocuments = (clone $query)->whereHas('latestLog', function ($q) {
             $q->where('action_id', 3);
         })->count();
-        $overdueDocuments = (clone $query)->where('expected_completion_date', '<', now())->whereHas('latestLog', function ($q) {
+        $overdueDocuments = (clone $query)->whereDate('expected_completion_date', '<', now()->toDateString())->whereHas('latestLog', function ($q) {
             $q->whereNotIn('action_id', [2, 3]);
         })->count();
         $pendingDocuments = (clone $query)->whereHas('latestActiveLog', function ($q) {
@@ -69,24 +79,27 @@ class Dashboard extends Component
             ->orderBy('day')
             ->get();
 
-        $documentsByDivision = (clone $query)->join('divisions', 'documents.division_id', '=', 'divisions.id')
-            ->select('divisions.division_name', DB::raw('count(*) as total'))
-            ->groupBy('divisions.division_name')
-            ->pluck('total', 'division_name');
+        $documentsByDocumentRoute = (clone $query)->join('document_routes', 'documents.document_route_id', '=', 'document_routes.id')
+            ->select('document_routes.document_route_name', DB::raw('count(*) as total'))
+            ->groupBy('document_routes.document_route_name')
+            ->pluck('total', 'document_route_name');
 
-        $overdueDocumentsByDivision = (clone $query)->where('expected_completion_date', '<', now())
+        $overdueDocumentsByDocumentRoute = (clone $query)->whereDate('expected_completion_date', '<', now()->toDateString())
             ->whereHas('latestLog', function ($q) {
                 $q->whereNotIn('action_id', [2, 3]);
             })
-            ->join('divisions', 'documents.division_id', '=', 'divisions.id')
-            ->select('divisions.division_name', DB::raw('count(*) as total'))
-            ->groupBy('divisions.division_name')
-            ->pluck('total', 'division_name');
+            ->join('document_routes', 'documents.document_route_id', '=', 'document_routes.id')
+            ->select('document_routes.document_route_name', DB::raw('count(*) as total'))
+            ->groupBy('document_routes.document_route_name')
+            ->pluck('total', 'document_route_name');
 
-        $recentActivity = (clone $query)->with(['latestLog', 'division'])->latest('updated_at')->take(10)->get();
+        $recentActivity = (clone $query)->with(['latestLog', 'documentRoute', 'office'])->latest('updated_at')->take(10)->get();
+
+        $documentRouteCount = $documentsByDocumentRoute->count();
+        $colors = $this->generateColors($documentRouteCount);
 
         return view('livewire.pages.document-tracking.dashboard', [
-            'divisions' => $divisions,
+            'documentRoutes' => $documentRoutes,
             'totalDocuments' => $totalDocuments,
             'documentsInCirculation' => $documentsInCirculation,
             'completedDocuments' => $completedDocuments,
@@ -100,9 +113,10 @@ class Dashboard extends Component
             'discardedDocumentsPercentage' => $discardedDocumentsPercentage,
             'documentsByType' => $documentsByType,
             'documentVolumeByDay' => $documentVolumeByDay,
-            'documentsByDivision' => $documentsByDivision,
-            'overdueDocumentsByDivision' => $overdueDocumentsByDivision,
+            'documentsByDocumentRoute' => $documentsByDocumentRoute,
+            'overdueDocumentsByDocumentRoute' => $overdueDocumentsByDocumentRoute,
             'recentActivity' => $recentActivity,
+            'colors' => $colors,
         ]);
     }
 }

@@ -1,0 +1,163 @@
+
+[
+    {
+        "id": 1,
+        "office_id": 1,
+        "document_route_name": "Office of the Director General"
+    },
+    {
+        "id": 2,
+        "office_id": 1,
+        "document_route_name": "Administrative Division"
+    },
+    {
+        "id": 3,
+        "office_id": 1,
+        "document_route_name": "Management Services Division"
+    },
+    {
+        "id": 4,
+        "office_id": 1,
+        "document_route_name": "Finance Division"
+    },
+    {
+        "id": 5,
+        "office_id": 1,
+        "document_route_name": "Research and Development Division"
+    },
+    {
+        "id": 6,
+        "office_id": 1,
+        "document_route_name": "Standards and Accreditation Division"
+    },
+    {
+        "id": 7,
+        "office_id": 1,
+        "document_route_name": "Social Advocacy and Training Divisions"
+    },
+    {
+        "id": 8,
+        "office_id": 1,
+        "document_route_name": "Marketing and Business Development Department"
+    },
+    {
+        "id": 9,
+        "office_id": 1,
+        "document_route_name": "BAC Chairperson"
+    },
+    {
+        "id": 10,
+        "office_id": 1,
+        "document_route_name": "Committee on Anti-Red Tape"
+    },
+    {
+        "id": 11,
+        "office_id": 1,
+        "document_route_name": "ISO Committee"
+    },
+    {
+        "id": 12,
+        "office_id": 1,
+        "document_route_name": "Internal Quality Audit Committee"
+    },
+    {
+        "id": 13,
+        "office_id": 1,
+        "document_route_name": "Cashiering Unit"
+    },
+    {
+        "id": 14,
+        "office_id": 1,
+        "document_route_name": "Budgeting Unit"
+    },
+    {
+        "id": 15,
+        "office_id": 1,
+        "document_route_name": "Accounting Unit"
+    },
+    {
+        "id": 16,
+        "office_id": 1,
+        "document_route_name": "Procurement Unit"
+    },
+    {
+        "id": 17,
+        "office_id": 1,
+        "document_route_name": "Records Unit"
+    },
+    {
+        "id": 18,
+        "office_id": 1,
+        "document_route_name": "Human Resource Management Unit"
+    },
+    {
+        "id": 19,
+        "office_id": 1,
+        "document_route_name": "Supply and Property Management Unit"
+    },
+    {
+        "id": 20,
+        "office_id": 1,
+        "document_route_name": "Legal Office"
+    },
+    {
+        "id": 21,
+        "office_id": 1,
+        "document_route_name": "Board Secretary"
+    },
+    {
+        "id": 22,
+        "office_id": 1,
+        "document_route_name": "ODG Secretariat"
+    },
+    {
+        "id": 23,
+        "office_id": 1,
+        "document_route_name": "BAC Vice Chairperson"
+    },
+    {
+        "id": 24,
+        "office_id": 1,
+        "document_route_name": "BAC Member 1"
+    },
+    {
+        "id": 25,
+        "office_id": 1,
+        "document_route_name": "BAC Member 2"
+    },
+    {
+        "id": 26,
+        "office_id": 1,
+        "document_route_name": "BAC Member 3"
+    },
+    {
+        "id": 27,
+        "office_id": 1,
+        "document_route_name": "PITAHC Employees Association"
+    },
+    {
+        "id": 28,
+        "office_id": 1,
+        "document_route_name": "General Services"
+    },
+    {
+        "id": 29,
+        "office_id": 1,
+        "document_route_name": "Office of the Deputy Director General"
+    },
+    {
+        "id": 30,
+        "office_id": 1,
+        "document_route_name": "Quality Management Representative"
+    },
+    {
+        "id": 31,
+        "office_id": 1,
+        "document_route_name": "Document Controller"
+    },
+    {
+        "id": 32,
+        "office_id": 1,
+        "document_route_name": "Performance Management Team"
+    }
+]
