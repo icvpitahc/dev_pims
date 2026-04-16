@@ -35,7 +35,7 @@ class Navbar extends Component
         $notification = Notification::find($notificationId);
         if ($notification && $notification->user_id == Auth::id()) {
             $notification->update(['read_at' => now()]);
-            $this->emit('notificationRead');
+            $this->dispatch('notificationRead');
             return redirect()->to(route('home', ['post' => $notification->data['post_id']]));
         }
     }
@@ -45,7 +45,7 @@ class Navbar extends Component
         Notification::where('user_id', Auth::id())
             ->whereNull('read_at')
             ->update(['read_at' => now()]);
-        $this->emit('notificationRead');
+        $this->dispatch('notificationRead');
     }
 
     public function render()

@@ -79,9 +79,12 @@ class QrCodeGenerator extends Component
     public $wifiEncryption = 'WPA';
     public $wifiHidden = false;
 
-    protected $rules = [
-        'logo' => 'nullable|image|max:1024', // Max 1MB
-    ];
+    protected function rules(): array
+    {
+        return [
+            'logo' => 'nullable|image|max:1024', // Max 1MB
+        ];
+    }
 
     public function mount()
     {

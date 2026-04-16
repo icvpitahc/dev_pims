@@ -131,7 +131,7 @@ class ListDocumentTrackingRoles extends Component
 
         session()->flash('message', 'Document tracking roles updated successfully.');
         $this->closeEditModal();
-        $this->emit('refreshDocumentRoutes');
+        $this->dispatch('refreshDocumentRoutes');
         $this->dispatchBrowserEvent('hide-edit-modal');
         $this->dispatchBrowserEvent('showToast', ['message' => 'Document tracking roles updated successfully.']);
     }

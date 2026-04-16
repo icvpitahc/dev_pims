@@ -152,7 +152,7 @@ class Home extends Component
         }
 
         $this->reset(['postTitle', 'postContent', 'attachments', 'linkPreview']);
-        $this->emit('postCreated');
+        $this->dispatch('postCreated');
         $this->dispatchBrowserEvent('post-created');
     }
 
@@ -187,7 +187,7 @@ class Home extends Component
         $this->newComment[$postId] = '';
 
         // Refresh post data
-        $this->emit('commentAdded');
+        $this->dispatch('commentAdded');
     }
 
     public function loadMore()
