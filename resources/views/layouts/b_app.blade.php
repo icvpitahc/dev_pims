@@ -26,13 +26,11 @@
     <link rel="stylesheet" href="{{ asset('/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css') }}">
     <!-- Theme style -->
     <link rel="stylesheet" href="{{ asset('dist/css/adminlte.min.css')}}">
-    <!-- Alpine JS -->
-    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js" defer></script>
-    
+    @livewireStyles
+
     @yield('third_party_stylesheets')
 
     @stack('page_css')
-    <livewire:styles />
 </head>
 
 
@@ -283,10 +281,19 @@
 	document.body.innerHTML = printcontent;
 	window.print();
 	document.body.innerHTML = restorepage;
-}  
+}
 </script>
+
+<!-- Alpine.js for Livewire v3 -->
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script>
+    document.addEventListener('alpine:init', () => {
+        Alpine.store('main', Alpine.data('mainData') || {});
+    });
+</script>
+
 @stack('page_scripts')
-<livewire:scripts />
+@livewireScripts
 </body>
 
 </html>

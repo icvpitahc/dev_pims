@@ -26,11 +26,7 @@
     <link rel="stylesheet" href="{{ asset('/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css') }}">
     <!-- Theme style -->
     <link rel="stylesheet" href="{{ asset('dist/css/adminlte.min.css')}}">
-    <!-- Alpine JS -->
-    <script src="{{ asset('js/alpine.min.js') }}" defer></script>
-    
-    @yield('third_party_stylesheets')
-
+    @livewireStyles
     @stack('page_css')
     <style>
         .notification-dropdown .dropdown-header {
@@ -61,7 +57,6 @@
             margin-bottom: 0.25rem;
         }
     </style>
-    <livewire:styles />
 </head>
 
 
@@ -255,8 +250,17 @@
         document.body.innerHTML = restorepage;
     }
 </script>
+
+<!-- Alpine.js for Livewire v3 -->
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script>
+    document.addEventListener('alpine:init', () => {
+        Alpine.store('main', Alpine.data('mainData') || {});
+    });
+</script>
+
 @stack('scripts')
-<livewire:scripts />
+@livewireScripts
 </body>
 
 </html>
